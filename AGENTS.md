@@ -285,3 +285,27 @@ kaggle competitions logs <EPISODE_ID> 0
 # Check leaderboard
 kaggle competitions leaderboard kaggriculture -s
 ```
+
+---
+
+## Migrated Jules Memories
+
+### Workflow & Preferences
+
+- Before making code changes, enter deep planning mode: ask clarifying questions to confirm assumptions and requirements (avoiding questions whose answers can be derived directly from the codebase). Create an execution plan only after requirements are clear; once approved, execute autonomously without asking for further confirmation unless blocked.
+
+### Build, Run & Test
+
+- The project uses pytest as its primary testing framework, with test files generally located in the root directory rather than a dedicated tests/ folder.
+- The hardcoded 'main.py' tape-bot is treated as the 'Final Boss' baseline for evaluating and benchmarking new AI models in local research.
+- Agents can be tested and benchmarked against baselines using the existing 'benchmark.py' script (e.g., python3 benchmark.py --games 2 --opponent Archive/baseline.py).
+- The project relies on the 'kaggle-environments' package to run game simulations locally. Install it using pip install kaggle-environments.
+
+### Architecture & Project Notes
+
+- src/market.py is the core economic modeling and pricing engine for the game, handling market price calculations, bulk sell revenue (slippage), and town consumption projections.
+- The Neurosymbolic Reinforcement Learning environment (src/neurosymbolic_env.py) utilizes a Hybrid CNN + MLP observation space (a spaces.Dict containing 'economy' and 'spatial' keys) to process both global economic metrics and 2D spatial farm grid dynamics.
+- The Neurosymbolic Reinforcement Learning environment (src/neurosymbolic_env.py) is designed with a Macro-Step Horizon, executing multiple underlying game micro-steps (e.g., a full in-game day) per single neural network action to prevent strategic oscillation.
+- The project uses 'gymnasium' instead of the deprecated 'gym' library for creating Reinforcement Learning environment wrappers.
+- The project explores Neurosymbolic AI approaches for Kaggriculture, combining a high-level neural controller (Gymnasium environment in src/neurosymbolic_env.py) with a symbolic engine (Archive/baseline.py).
+- The repository is dedicated to researching and building expert system agents for the Kaggriculture Kaggle competition.
